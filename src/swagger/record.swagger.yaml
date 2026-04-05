@@ -1,0 +1,102 @@
+tags:
+  - name: Records
+    description: Financial records management
+
+paths:
+  /api/records/createRecord:
+    post:
+      summary: Create a new financial record
+      tags: [Records]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - amount
+                - type
+                - category
+              properties:
+                amount:
+                  type: number
+                type:
+                  type: string
+                category:
+                  type: string
+                description:
+                  type: string
+      responses:
+        "201":
+          description: Record created successfully
+        "400":
+          description: Bad request
+        "403":
+          description: Forbidden (Admin or Analyst only)
+
+  /api/records/getRecord:
+    get:
+      summary: Get financial records
+      tags: [Records]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of records
+        "403":
+          description: Forbidden
+
+  /api/records/updateRecord/{id}:
+    patch:
+      summary: Update a financial record
+      tags: [Records]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Record ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: number
+                type:
+                  type: string
+                category:
+                  type: string
+                description:
+                  type: string
+      responses:
+        "200":
+          description: Record updated successfully
+        "403":
+          description: Forbidden
+
+  /api/records/deleteRecord/{id}:
+    delete:
+      summary: Delete a financial record
+      tags: [Records]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Record ID
+      responses:
+        "200":
+          description: Record deleted successfully
+        "403":
+          description: Forbidden

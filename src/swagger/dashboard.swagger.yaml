@@ -1,0 +1,28 @@
+tags:
+  - name: Dashboard
+    description: Dashboard analytics and trends
+
+paths:
+  /api/dashboard/getDashboard:
+    get:
+      summary: Get dashboard summary data
+      tags: [Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Dashboard summary retrieved successfully
+        "403":
+          description: Forbidden
+
+  /api/dashboard/getMonthlyTrend:
+    get:
+      summary: Get monthly financial trends
+      tags: [Dashboard]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Monthly trends retrieved successfully
+        "403":
+          description: Forbidden

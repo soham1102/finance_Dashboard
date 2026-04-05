@@ -1,0 +1,78 @@
+tags:
+  - name: Users
+    description: User management and authentication
+
+paths:
+  /api/users/register:
+    post:
+      summary: Register a new user
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                role:
+                  type: string
+                  enum: [Admin, Analyst, Viewer]
+      responses:
+        "201":
+          description: User registered successfully
+        "400":
+          description: Bad request
+
+  /api/users/login:
+    post:
+      summary: Login user
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Login successful
+        "401":
+          description: Invalid credentials
+
+  /api/users/profile:
+    get:
+      summary: Get user profile
+      tags: [Users]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Protected route accessed
+        "401":
+          description: Unauthorized
+
+  /api/users/logout:
+    post:
+      summary: Logout user
+      tags: [Users]
+      responses:
+        "200":
+          description: Logout successful
