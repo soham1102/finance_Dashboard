@@ -6,6 +6,9 @@ import adminRoutes from './routes/admin.routes.js'
 
 const app = express()
 
+import { setupSwagger } from './config/swagger.js'
+setupSwagger(app)
+
 app.use(express.json())
 
 app.use('/api/users', userRoutes)
