@@ -39,11 +39,16 @@ export const getDashboardService = async (userId) => {
     }
   ])
 
+  const recentActivity = await Record.find({ userId })
+    .sort({ date: -1 })
+    .limit(5)
+
   return {
     totalIncome,
     totalExpense,
     balance: totalIncome - totalExpense,
-    categoryBreakdown
+    categoryBreakdown,
+    recentActivity
   }
 }
 

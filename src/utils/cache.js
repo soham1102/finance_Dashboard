@@ -2,7 +2,7 @@ const cache = new Map()
 
 export const clearUserMonthlyTrendsCache = (userId) => {
   for (let key of cache.keys()) {
-    if (key.startsWith(`monthlyTrends:${userId}`)) {
+    if (key.startsWith(`trends:${userId}`)) {
       cache.delete(key)
     }
   }

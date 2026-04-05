@@ -56,8 +56,6 @@ export const updateRecord = async (req, res) => {
     deleteCache(`dashboard:${req.user.id}`)
     clearUserMonthlyTrendsCache(userId)
 
-    console.log(req.user.role);
-
     res.status(200).json(
       new ApiResponse(200, updatedRecord, 'Record updated successfully')
     )

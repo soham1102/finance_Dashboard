@@ -5,7 +5,7 @@ import ApiError from '../utils/ApiError.js'
 export const register = async (req, res) => {
   try {
     const user = await registerUser(req.body)
-    const userObj = user.toObject() // beacuse user ia a moongoose document
+    const userObj = user.toObject() // because user is a mongoose document
     const { password, ...safeUser } = userObj
     res.status(201).json(
       new ApiResponse(201, safeUser, 'User registered successfully')

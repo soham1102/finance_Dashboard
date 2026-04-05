@@ -5,8 +5,8 @@ import { allowRoles } from '../middleware/role.middleware.js'
 
 const router = express.Router()
 
-router.post('/createRecord', verifyToken,allowRoles('ADMIN','ANALYST','VIEWER'), createRecord)
+router.post('/createRecord', verifyToken,allowRoles('ADMIN','ANALYST'), createRecord)
 router.get('/getRecord', verifyToken,allowRoles('ADMIN','ANALYST','VIEWER'), getRecords)
 router.patch('/updateRecord/:id',verifyToken,allowRoles('ADMIN','ANALYST'),updateRecord)
-router.delete('/deleteRecord/:id',verifyToken,allowRoles('ADMIN','VIEWER'),deleteRecord)
+router.delete('/deleteRecord/:id',verifyToken,allowRoles('ADMIN','ANALYST'),deleteRecord)
 export default router

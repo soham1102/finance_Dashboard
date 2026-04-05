@@ -1,14 +1,19 @@
 import express from 'express'
 import userRoutes from './routes/user.routes.js'
+import recordRoutes from './routes/record.routes.js'
+import dashboardRoutes from './routes/dashboard.routes.js'
+import adminRoutes from './routes/admin.routes.js'
 
 const app = express()
 
 app.use(express.json())
 
 app.use('/api/users', userRoutes)
+app.use('/api/records', recordRoutes)
+app.use('/api/dashboard', dashboardRoutes)
+app.use('/api/admin', adminRoutes)
 
 export default app
-
 
 // • Built a role-based finance dashboard backend using Node.js, Express, and MongoDB
 // • Implemented JWT authentication and RBAC with Admin, Analyst, and Viewer roles

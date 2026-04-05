@@ -24,7 +24,7 @@ export const createRecordService = async (data, userId) => {
 
 // type=expense/income category=food or any thing
 export const getRecordsService = async (query, userId) => {
-  const { type, category, startDate, endDate } = query
+  const { type, category, startDate, endDate, page = 1, limit = 10 } = query
 
   let filter = {
     userId
@@ -53,9 +53,25 @@ export const getRecordsService = async (query, userId) => {
     }
   }
 
-  const records = await Record.find(filter).sort({ date: -1 })
+  const pageNumber = parseInt(page, 10)
+  const limitNumber = parseInt(limit, 10)
+  const skip = (pageNumber - 1) * limitNumber
 
-  return records
+  const total = await Record.countDocuments(filter)
+  const records = await Record.find(filter)
+    .sort({ date: -1 })
+    .skip(skip)
+    .limit(limitNumber)
+
+  return {
+    records,
+    pagination: {
+      total,
+      page: pageNumber,
+      limit: limitNumber,
+      pages: Math.ceil(total / limitNumber)
+    }
+  }
 }
 
 export const updateRecordService = async (recordId, userId, data) => {

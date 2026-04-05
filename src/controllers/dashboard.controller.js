@@ -52,7 +52,7 @@ export const getMonthlyTrends = async (req, res) => {
       type
     })
 
-    setCache(cacheKey, data, 60)
+    setCache(cacheKey, trends, 60)
 
     res.status(200).json(
       new ApiResponse(
